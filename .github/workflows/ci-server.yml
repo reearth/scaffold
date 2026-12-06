@@ -9,7 +9,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v5.0.0
       - name: go setup
-        uses: actions/setup-go@v5.5.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.mod
@@ -30,7 +30,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v5.0.0
       - name: go setup
-        uses: actions/setup-go@v5.5.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.mod
