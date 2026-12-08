@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     steps:
-      - uses: reearth/actions/stage@e05fcd1efc6c985c7c0c906cff1452ee634232c8
+      - uses: reearth/actions/stage@abd27da2cedc9981fa918b5b4dd94ff939cc212f

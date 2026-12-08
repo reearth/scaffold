@@ -14,22 +14,24 @@ workflows:
         - 'pnpm/action-setup@v4.1.0'
     '.github/workflows/ci.yml':
         - 'docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1'
-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'
+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'
         - 'step-security/changed-files@v46.0.5'
     '.github/workflows/claude.yml':
         - 'actions/checkout@v5.1.0'
         - 'anthropics/claude-code-action@28f83620103c48a57093dcc2837eec89e036bb9f'
     '.github/workflows/cleanup-pr-revision.yml':
-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'
+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'
     '.github/workflows/license-check.yml':
         - 'actions/checkout@v5.0.0'
         - 'actions/setup-go@v5.5.0'
         - 'actions/setup-node@v4.4.0'
         - 'pnpm/action-setup@v4.1.0'
-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'
+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'
         - 'step-security/changed-files@v46.0.5'
+    '.github/workflows/release.yml':
+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'
     '.github/workflows/stage.yml':
-        - 'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8'
+        - 'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f'
 dependencies:
     'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683':
         ref: 'v4.2.2'
@@ -66,6 +68,11 @@ dependencies:
         commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'
         owner_id: 44036562
         repo_id: 189476904
+    'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02':
+        ref: 'v4.6.2'
+        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
+        owner_id: 44036562
+        repo_id: 192625955
     'actions/upload-artifact@v4.6.2':
         ref: 'v4.6.2'
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
@@ -128,15 +135,16 @@ dependencies:
         commit: 'sha1-a7487c7e89a18df4991f7f222e4898a00d66ddda'
         owner_id: 21320719
         repo_id: 262289747
-    'reearth/actions@e05fcd1efc6c985c7c0c906cff1452ee634232c8':
+    'reearth/actions@abd27da2cedc9981fa918b5b4dd94ff939cc212f':
         ref: 'main'
-        commit: 'sha1-e05fcd1efc6c985c7c0c906cff1452ee634232c8'
+        commit: 'sha1-abd27da2cedc9981fa918b5b4dd94ff939cc212f'
         owner_id: 78837781
         repo_id: 902531715
         uses:
             - 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683'
             - 'actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69'
             - 'actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea'
+            - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
             - 'docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83'
             - 'docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1'
             - 'docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435'
@@ -144,6 +152,12 @@ dependencies:
             - 'google-github-actions/auth@6fc4af4b145ae7821d527454aa9bd537d1f2dc5f'
             - 'google-github-actions/deploy-cloudrun@1ec29da1351112c7904fb60454a55e3e1021a51c'
             - 'google-github-actions/setup-gcloud@6189d56e4096ee891640bb02ac264be376592d6a'
+            - 'reearth/changelog-action@cd9d00f467a683c3c9996c1574cfa42d60968dc5'
+    'reearth/changelog-action@cd9d00f467a683c3c9996c1574cfa42d60968dc5':
+        ref: 'main'
+        commit: 'sha1-cd9d00f467a683c3c9996c1574cfa42d60968dc5'
+        owner_id: 78837781
+        repo_id: 501131561
     'step-security/changed-files@v46.0.5':
         ref: 'v46.0.5'
         commit: 'sha1-95b56dadb92a30ca9036f16423fd3c088a71ee94'
