@@ -17,6 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/release'
     steps:
-      - uses: reearth/actions/release@e05fcd1efc6c985c7c0c906cff1452ee634232c8
+      - uses: reearth/actions/release@abd27da2cedc9981fa918b5b4dd94ff939cc212f
         with:
           version: ${{ inputs.version }}

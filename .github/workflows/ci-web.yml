@@ -2,7 +2,7 @@ on:
   workflow_call:
 jobs:
   nginx-config-validation:
-    uses: reearth/actions/.github/workflows/validate-nginx-config.yml@aa5f70528d1adbe1047d282c4f47ea64ff8014d0
+    uses: reearth/actions/.github/workflows/validate-nginx-config.yml@abd27da2cedc9981fa918b5b4dd94ff939cc212f
     with:
       template_directory: docker
       template_values: '{"PORT": 8080, "REAL_IP_HEADER": "X-Forwarded-For"}'
