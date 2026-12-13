@@ -20,7 +20,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:
           egress-policy: audit
-      - uses: reearth/actions/prepare-build@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main
+      - uses: reearth/actions/prepare-build@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         id: prepare
         with:
           repo: ${{ github.repository }}
@@ -65,7 +65,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:
           egress-policy: audit
-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8
+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f
         id: build-docker-image
         with:
           image: ${{ secrets.IMAGE_SERVER }}
@@ -90,7 +90,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:
           egress-policy: audit
-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8
+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f
         id: build-docker-image
         with:
           image: ${{ secrets.IMAGE_WEB }}
@@ -115,7 +115,7 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:
           egress-policy: audit
-      - uses: reearth/actions/build-docker-image@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main
+      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         id: build-docker-image
         with:
           image: ${{ secrets.IMAGE_WEB }}
@@ -148,7 +148,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: reearth/actions/deploy-cloud-run-with-tag@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main
+      - uses: reearth/actions/deploy-cloud-run-with-tag@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         id: deploy
         with:
           image: '${{ secrets.IMAGE_WEB }}:${{ needs.prepare.outputs.sha_short }}'
@@ -177,7 +177,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: reearth/actions/deploy-cloud-run@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main
+      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         with:
           service: reearth-scaffold-api
           image: '${{ secrets.IMAGE_SERVER }}:latest'
@@ -204,7 +204,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: reearth/actions/deploy-cloud-run@e05fcd1efc6c985c7c0c906cff1452ee634232c8 # main
+      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         with:
           service: reearth-scaffold-web
           image: '${{ secrets.IMAGE_WEB }}:latest'

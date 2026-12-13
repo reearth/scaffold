@@ -11,4 +11,4 @@ jobs:
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
         with:
           egress-policy: audit
-      - uses: reearth/actions/stage@e05fcd1efc6c985c7c0c906cff1452ee634232c8
+      - uses: reearth/actions/stage@abd27da2cedc9981fa918b5b4dd94ff939cc212f
