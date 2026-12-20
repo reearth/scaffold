@@ -17,7 +17,7 @@ jobs:
       name: ${{ steps.prepare.outputs.name }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - uses: reearth/actions/prepare-build@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
@@ -62,7 +62,7 @@ jobs:
       digest: ${{ steps.build-docker-image.outputs.image }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f
@@ -87,7 +87,7 @@ jobs:
       digest: ${{ steps.build-docker-image.outputs.image }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f
@@ -112,7 +112,7 @@ jobs:
       digest: ${{ steps.build-docker-image.outputs.image }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
@@ -139,7 +139,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - name: Log in to GitHub Container Registry
@@ -168,7 +168,7 @@ jobs:
       packages: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - name: Log in to GitHub Container Registry
@@ -195,7 +195,7 @@ jobs:
       packages: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2
         with:
           egress-policy: audit
       - name: Log in to GitHub Container Registry
