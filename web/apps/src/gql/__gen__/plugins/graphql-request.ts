@@ -1,16 +1,7 @@
-import { GraphQLClient, RequestOptions } from "graphql-request";
+import { GraphQLClient, type RequestOptions } from "graphql-request";
 import gql from "graphql-tag";
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = {
-  [_ in K]?: never;
-};
-export type Incremental<T> =
-  | T
-  | { [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never };
 type GraphQLClientRequestHeaders = RequestOptions["requestHeaders"];
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -19,8 +10,8 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean };
   Int: { input: number; output: number };
   Float: { input: number; output: number };
-  Cursor: { input: any; output: any };
-  Time: { input: any; output: any };
+  Cursor: { input: unknown; output: unknown };
+  Time: { input: unknown; output: unknown };
 };
 
 export type AddWorkspaceMemberInput = {
@@ -289,12 +280,14 @@ export type WorkspaceMember = {
   userId: Scalars["ID"]["output"];
 };
 
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> =
+  T | { [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never };
 export type GetMeQueryVariables = Exact<{ [key: string]: never }>;
 
-export type GetMeQuery = {
-  __typename?: "Query";
-  me?: { __typename?: "Me"; id: string; name: string; email: string } | null;
-};
+export type GetMeQuery = { me: { id: string; name: string; email: string } | null };
 
 export const GetMeDocument = gql`
   query GetMe {
@@ -321,12 +314,15 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     GetMe(
       variables?: GetMeQueryVariables,
       requestHeaders?: GraphQLClientRequestHeaders,
+      signal?: RequestInit["signal"],
     ): Promise<GetMeQuery> {
       return withWrapper(
         wrappedRequestHeaders =>
-          client.request<GetMeQuery>(GetMeDocument, variables, {
-            ...requestHeaders,
-            ...wrappedRequestHeaders,
+          client.request<GetMeQuery>({
+            document: GetMeDocument,
+            variables,
+            requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders },
+            signal,
           }),
         "GetMe",
         "query",

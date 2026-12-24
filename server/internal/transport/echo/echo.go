@@ -13,9 +13,8 @@ import (
 )
 
 type Server struct {
-	echo     *echo.Echo
-	config   Config
-	http2srv *http2.Server
+	echo   *echo.Echo
+	config Config
 }
 
 func New(conf Config) *Server {
@@ -24,13 +23,13 @@ func New(conf Config) *Server {
 		panic(err)
 	}
 
-	s := &http2.Server{}
-	return &Server{echo: e, config: conf, http2srv: s}
+	return &Server{echo: e, config: conf}
 }
 
 func (s *Server) Start() error {
 	s.echo.Logger.Infof("Starting server on :%s", s.config.Port)
-	return s.echo.StartH2CServer(fmt.Sprintf(":%s", s.config.Port), s.http2srv)
+	//nolint:staticcheck // StartH2CServer takes the deprecated http2.Server type.
+	return s.echo.StartH2CServer(fmt.Sprintf(":%s", s.config.Port), &http2.Server{})
 }
 
 func initEcho(e *echo.Echo, conf Config) error {

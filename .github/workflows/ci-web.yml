@@ -34,7 +34,7 @@ jobs:
       #   with:
       #     flags: web
       - name: Check translations
-        run: pnpm run i18n --fail-on-update
+        run: pnpm run i18n --ci
         working-directory: web/apps
       - name: Build
         run: pnpm run build
