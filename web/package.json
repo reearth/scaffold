@@ -16,5 +16,5 @@
     "vitest": "^4.1.12"
   },
   "prettier": "eslint-config-reearth/.prettierrc.json",
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@10.34.5"
 }
