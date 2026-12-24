@@ -140,7 +140,7 @@ jobs:
           workload_identity_provider: ${{ secrets.GC_WORKLOAD_IDENTITY_PROVIDER }}
 
   deploy-server:
-    needs: [build-server]
+    needs: [prepare, build-server]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -156,14 +156,14 @@ jobs:
       - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         with:
           service: reearth-scaffold-api
-          image: '${{ secrets.IMAGE_SERVER }}:latest'
-          image_internal: '${{ secrets.IMAGE_SERVER_GC }}:latest'
+          image: '${{ secrets.IMAGE_SERVER }}:${{ needs.prepare.outputs.new_tag_short || needs.prepare.outputs.name }}'
+          image_internal: '${{ secrets.IMAGE_SERVER_GC }}:${{ needs.prepare.outputs.new_tag_short || needs.prepare.outputs.name }}'
           region: ${{ secrets.GC_REGION }}
           service_account: ${{ secrets.GC_SA_EMAIL }}
           workload_identity_provider: ${{ secrets.GC_WORKLOAD_IDENTITY_PROVIDER }}
 
   deploy-web:
-    needs: [build-web]
+    needs: [prepare, build-web]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -179,8 +179,8 @@ jobs:
       - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
         with:
           service: reearth-scaffold-web
-          image: '${{ secrets.IMAGE_WEB }}:latest'
-          image_internal: '${{ secrets.IMAGE_WEB_GC }}:latest'
+          image: '${{ secrets.IMAGE_WEB }}:${{ needs.prepare.outputs.new_tag_short || needs.prepare.outputs.name }}'
+          image_internal: '${{ secrets.IMAGE_WEB_GC }}:${{ needs.prepare.outputs.new_tag_short || needs.prepare.outputs.name }}'
           region: ${{ secrets.GC_REGION }}
           service_account: ${{ secrets.GC_SA_EMAIL }}
           workload_identity_provider: ${{ secrets.GC_WORKLOAD_IDENTITY_PROVIDER }}
