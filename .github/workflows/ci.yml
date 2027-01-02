@@ -16,13 +16,13 @@ jobs:
       new_tag_short: ${{ steps.prepare.outputs.new_tag_short }}
       name: ${{ steps.prepare.outputs.name }}
     steps:
-      - uses: reearth/actions/prepare-build@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
+      - uses: reearth/actions/prepare-build@34c123458183ae6ff5901f0332c572e683bc1354 # main
         id: prepare
         with:
           repo: ${{ github.repository }}
       - name: changed files for server
         id: server
-        uses: step-security/changed-files@v46.0.5
+        uses: step-security/changed-files@v47.0.6
         with:
           files: |
             server/**
@@ -30,7 +30,7 @@ jobs:
             .github/workflows/ci-server.yml
       - name: changed files for web
         id: web
-        uses: step-security/changed-files@v46.0.5
+        uses: step-security/changed-files@v47.0.6
         with:
           files: |
             web/**
@@ -99,7 +99,7 @@ jobs:
     outputs:
       digest: ${{ steps.build-docker-image.outputs.image }}
     steps:
-      - uses: reearth/actions/build-docker-image@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
+      - uses: reearth/actions/build-docker-image@34c123458183ae6ff5901f0332c572e683bc1354 # main
         id: build-docker-image
         with:
           image: ${{ secrets.IMAGE_WEB }}
@@ -123,12 +123,12 @@ jobs:
       pull-requests: write
     steps:
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1 # v3.5.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: reearth/actions/deploy-cloud-run-with-tag@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
+      - uses: reearth/actions/deploy-cloud-run-with-tag@34c123458183ae6ff5901f0332c572e683bc1354 # main
         id: deploy
         with:
           image: '${{ secrets.IMAGE_WEB }}:${{ needs.prepare.outputs.sha_short }}'
@@ -148,12 +148,12 @@ jobs:
       packages: write
     steps:
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1 # v3.5.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
+      - uses: reearth/actions/deploy-cloud-run@34c123458183ae6ff5901f0332c572e683bc1354 # main
         with:
           service: reearth-scaffold-api
           image: '${{ secrets.IMAGE_SERVER }}:latest'
@@ -171,12 +171,12 @@ jobs:
       packages: write
     steps:
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@184bdaa0721073962dff0199f1fb9940f07167d1 # v3.5.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: reearth/actions/deploy-cloud-run@abd27da2cedc9981fa918b5b4dd94ff939cc212f # main
+      - uses: reearth/actions/deploy-cloud-run@34c123458183ae6ff5901f0332c572e683bc1354 # main
         with:
           service: reearth-scaffold-web
           image: '${{ secrets.IMAGE_WEB }}:latest'
